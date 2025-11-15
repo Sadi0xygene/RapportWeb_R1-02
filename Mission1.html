@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 1 - Bilan des Données</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<!-- Pour le mobile -->
+<header class="sidebar-mobile-header">
+    <div class="nav-brand-mobile">KDou Rapport</div>
+    <nav>
+        <ul class="main-nav-links">
+            <li><a href="index.html" >Accueil</a></li>
+            <li><a href="mission1.html"class="active">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="rapport.html">Bilan</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="page-wrapper">
+
+    <!-- NAVIGATION LATÉRALE -->
+    <header class="sidebar">
+        <div class="nav-brand">Rapport S1.04 - KDou</div>
+        <nav>
+            <ul class="main-nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="mission1.html"class="active" >Mission 1 : Bilan des Données</a></li>
+                <li><a href="mission2.html" >Mission 2 : Requêtes Détaillées</a></li>
+                <li><a href="mission3.html">Mission 3 : Indicateurs Stratégiques</a></li>
+                <li><a href="rapport.html">Conception</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-content">
+        <main class="container">
+
+            <h1>Mission 1 : Bilan de l'Étude de Données</h1>
+
+            <section class="content-section">
+                <h2>Le Contexte</h2>
+                <p>L'entreprise considère générer un assez bon chiffre d'affaires mais se pose des questions sur sa rentabilité et réfléchit à mieux se positionner, notamment en renforçant son image "éco-responsable".</p>
+            </section>
+
+            <section class="content-section">
+                <h2>Bilan sur l’Étude des Données</h2>
+                <h3>1. Structure et Liens entre les Tables (Ex. 1)</h3>
+                <p>Le but était de comprendre les liens entre les six tables. Nous avons identifié les clés primaires (comme Clients.Code Client, Produits.Id produit) et les clés étrangères qui garantissent l'intégrité des relations (comme Commandes.Code client → Clients).</p>
+
+                <h3>2. Exploration des Données (Ex. 2)</h3>
+                <p>L’analyse des données a permis d'obtenir des informations quantitatives et qualitatives clés :</p>
+                <ul class="list-columns">
+                    <li>Clients parisiens : <strong>5</strong></li>
+                    <li>Clients Bisontins : <strong>2</strong></li>
+                    <li>Clients en Île-de-France : <strong>7</strong></li>
+                    <li>Clients sans commande : <strong>4</strong> (DEAGE, KEVIN, MACHO, MAIPA)</li>
+                    <li>Fournisseurs en Europe : <strong>19</strong></li>
+                    <li>Pays fournisseurs hors UE : <strong>8</strong></li>
+                    <li>Dernière commande "Verre à soi" : <strong>17/12/2021</strong></li>
+                </ul>
+
+                <h3>3. Problèmes de Qualité et Cohérence des Données (Ex. 3)</h3>
+                <p>L'analyse a révélé des anomalies et des problèmes de cohérence critiques, notamment :</p>
+                <dl>
+                    <dt>Problème de cohérence de date</dt>
+                    <dd>Une commande (N°10490) a une date de livraison souhaitée (06/08/2021) <strong>antérieure</strong> à sa date de commande (05/11/2021), ce qui est logiquement impossible.</dd>
+
+                    <dt>Problème de doublon d'adresse e-mail</dt>
+                    <dd>Deux clients distincts (Marc Randon et Marie Lefevre) partagent la même adresse e-mail (<code>contact@parisienne.fr</code>), créant des problèmes de communication et de contact.</dd>
+                </dl>
+            </section>
+
+            <section class="content-section">
+                <h2>Perspective d’Amélioration (Ex. 4)</h2>
+                <p>Plusieurs pistes d'amélioration peuvent être identifiées pour renforcer la qualité et l'exploitabilité des données :</p>
+                <ol>
+                    <li><strong>Gestion des doublons :</strong> Améliorer l'interface utilisateur en signalant les doublons (email) pour avertir l'utilisateur lors de la saisie.</li>
+                    <li><strong>Organisation des produits par fournisseur :</strong> Répertorier les produits de chaque fournisseur de manière groupée plutôt que dispersée pour faciliter la lecture.</li>
+                    <li><strong>Suivi des commandes par client :</strong> Créer un tableau qui trie et affiche automatiquement toutes les commandes d'un client lorsque son code est entré.</li>
+                    <li><strong>Tri des fournisseurs :</strong> Trier les fournisseurs par pays pour connaître facilement leur répartition géographique (peut contribuer  l’image éco-friendly).</li>
+                </ol>
+            </section>
+
+            <!-- 4. CONCLUSION -->
+            <section class="content-section">
+                <h2>Conclusion</h2>
+                <p>L’Analyse des données de KDou a permis de structurer l'information et d'obtenir des indicateurs clés sur la clientèle et les fournisseurs. Cependant, l'analyse révèle des problèmes de gestion et de cohérence (dates incohérentes, doublons d'e-mails).</p>
+                <p>Pour suivre sa stratégie et améliorer sa rentabilité, KDou doit corriger ces incohérences (via des contraintes d'intégrité) et optimiser l'organisation de ses données pour une exploitation future plus fluide et efficace.</p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Projet SAE S1.04 & Rapport R1.02 | IUT de Paris - Rives de Seine | &copy; 2025</p>
+        </footer>
+
+    </div>
+</div>
+
+</body>
+</html>

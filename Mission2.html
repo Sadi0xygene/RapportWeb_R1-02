@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission 2 - Requêtes Détaillées</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<!-- Pour le mobile -->
+<header class="sidebar-mobile-header">
+  <div class="nav-brand-mobile">KDou Rapport</div>
+  <nav>
+    <ul class="main-nav-links">
+      <li><a href="index.html" >Accueil</a></li>
+      <li><a href="mission1.html">Mission 1</a></li>
+      <li><a href="mission2.html"class="active">Mission 2</a></li>
+      <li><a href="mission3.html">Mission 3</a></li>
+      <li><a href="rapport.html">Bilan</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-wrapper">
+
+  <!-- NAVIGATION LATÉRALE -->
+  <header class="sidebar">
+    <div class="nav-brand">Rapport S1.04 - KDou</div>
+    <nav>
+      <ul class="main-nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="mission1.html">Mission 1 : Bilan des Données</a></li>
+        <li><a href="mission2.html" class="active" >Mission 2 : Requêtes Détaillées</a></li>
+        <li><a href="mission3.html">Mission 3 : Indicateurs Stratégiques</a></li>
+        <li><a href="rapport.html">Conception</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="page-content">
+    <main class="container">
+
+      <h1>Mission 2 : Requêtes Détaillées (Sélection)</h1>
+      <p class="introduction-text">L'objectif de cette mission était de prendre connaissance de la base de donnée de Kdou afin d'y faire des analyses pertinentes sur les clients, fournisseurs, produits, etc. Elle se concentre sur l'extraction de données spécifiques à l'aide de requêtes SQL.</p>
+      <p class="introduction-text"> Parmis les 13 requêtes créer, il y a 3 indicateurs qu'on a jugés intéressant de mettre en avant.</p>
+      <!-- Requête 1-->
+      <section class="content-section">
+        <h3>Clients n'ayant pas encore passé de commandes</h3>
+        <p><strong>Énoncé et interprétation :</strong> Identifier les clients de la table Client qui n'ont aucune commande associée dans la table Commande. C'est essentiel pour identifier les prospects non convertis.</p>
+        <p>Ici, il faut identifier les clients de la table Client, qui n’ont aucune commande dans la table Commande</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT Client.CodeCli, Client.SocieteCli, Client.ContactCli, Client.Téléphone
+FROM Client
+LEFT JOIN Commande ON Client.CodeCli = Commande.CodeCli
+WHERE Commande.NoCom IS NULL;</pre>
+
+        <h4>Résultat</h4>
+        <div class="table-responsive-wrapper">
+          <table class="data-table">
+            <thead>
+            <tr>
+              <th>CodeCli</th>
+              <th>SocieteCli</th>
+              <th>ContactCli</th>
+              <th>Téléphone</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>MAKOU</td>
+              <td>Le marikou</td>
+              <td>Maël Sporto</td>
+              <td>07.78.52.22.86</td>
+            </tr>
+            <tr>
+              <td>MORJU</td>
+              <td>Les Morainières</td>
+              <td>Julie Kas</td>
+              <td>06.88.60.25.52</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Requête 2 -->
+      <section class="content-section">
+        <h3>Couples de clients à Paris (Optimisation livraisons)</h3>
+        <p><strong>Énoncé et interprétation :</strong>Pour optimiser les livraisons, on regarde quels couples de clients sont à Paris.</p>
+        <p>Pour trouver des couples venant de Paris, il faut faire une jointure de la même table, ici la table Client. Puis filtrer pour qu’il ne reste seulement des couples venant de Paris.</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT C1.SocieteCli AS Societe1, C1.Téléphone AS Telephone1,
+       C2.SocieteCli AS Societe2, C2.Téléphone AS Telephone2
+FROM Client AS C1
+INNER JOIN Client AS C2 ON C1.VilleCli = C2.VilleCli
+WHERE LCASE(C1.VilleCli) = 'paris' AND C1.CodeCli < C2.CodeCli;</pre>
+
+        <h4>Résultat</h4>
+        <div class="table-responsive-wrapper">
+          <table class="data-table">
+            <thead>
+            <tr>
+              <th>Societe1</th>
+              <th>Telephone1</th>
+              <th>Societe2</th>
+              <th>Telephone2</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>ChefFamilla</td>
+              <td>06.42.34.22.66</td>
+              <td>Une petite faim</td>
+              <td>06.47.55.60.10</td>
+            </tr>
+            <tr>
+              <td>Chez Bouxou</td>
+              <td>06.78.34.11.65</td>
+              <td>ChefFamilla</td>
+              <td>06.42.34.22.66</td>
+            </tr>
+            <tr>
+              <td>Chez Bouxou</td>
+              <td>06.78.34.11.65</td>
+              <td>Une petite faim</td>
+              <td>06.47.55.60.10</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Requête 3 -->
+      <section class="content-section">
+        <h3>Produits (Viandes/Poissons) de plus de 50€</h3>
+        <p><strong>Énoncé et interprétation :</strong>Quels sont les produits (fournisseur et pays de provenance) de catégorie viandes ou poissons ayant un coût d'achat de plus de 50€ ?</p>
+        <p>on doit faire une jointure sur trois tables, d’abord une jointure entre Produits et Catégorie. Puis une jointure entre le résultat et Fournisseur. Et ensuite, on filtre les catégories pour ne garder que viande et poissons.</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT Produit.NomProd, Produit.PrixUnit, Categorie.NomCateg, Fournisseur.Societe, Fournisseur.Ville, Fournisseur.Pays
+FROM (Produit
+INNER JOIN Fournisseur ON Produit.NoFour = Fournisseur.NoFour)
+INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg
+WHERE (Categorie.NomCateg IN ('Viandes', 'Poissons et fruits de mer'))
+AND Produit.PrixUnit > 50;</pre>
+
+        <h4>Résultat</h4>
+        <div class="table-responsive-wrapper">
+        <table class="data-table">
+          <thead>
+          <tr>
+            <th>NomProd</th>
+            <th>NomCateg</th>
+            <th>PrixUnit</th>
+            <th>Societe</th>
+            <th>Ville</th>
+            <th>Pays</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>Mishi Kobe Niku</td>
+            <td>Viandes</td>
+            <td>80,83 €</td>
+            <td>Tokyo Traders</td>
+            <td>Tokyo</td>
+            <td>Japon</td>
+          </tr>
+          <tr>
+            <td>Carnarvon Tigers</td>
+            <td>Poissons et fruits de mer</td>
+            <td>52,08 €</td>
+            <td>Pavlova, Ltd.</td>
+            <td>Melbourne</td>
+            <td>Australie</td>
+          </tr>
+          <tr>
+            <td>Thüringer Rostbratwurst</td>
+            <td>Viandes</td>
+            <td>103,16 €</td>
+            <td>Plusspar Lebensmittelgroßmärkte AG</td>
+            <td>Frankfurt</td>
+            <td>Allemagne</td>
+          </tr>
+          <tr>
+            <td>Tourtière crème forestière</td>
+            <td>Viandes</td>
+            <td>62,21 €</td>
+            <td>Ma Maison</td>
+            <td>Montréal</td>
+            <td>Canada</td>
+          </tr>
+          <tr>
+            <td>Jus Agava</td>
+            <td>Poissons et fruits de mer</td>
+            <td>56,00 €</td>
+            <td>Exotic Liquids</td>
+            <td>Landon</td>
+            <td>Royaume-Uni</td>
+          </tr>
+          <tr>
+            <td>Dea Surströmming</td>
+            <td>Poissons et fruits de mer</td>
+            <td>120,00 €</td>
+            <td>PB Knäckebröd AB</td>
+            <td>Göteborg</td>
+            <td>Suède</td>
+          </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Projet SAE S1.04 & Rapport R1.02 | IUT de Paris - Rives de Seine | &copy; 2025</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

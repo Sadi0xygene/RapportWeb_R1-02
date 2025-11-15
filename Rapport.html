@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusions & Bilan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<!-- Pour le mobile -->
+<header class="sidebar-mobile-header">
+    <div class="nav-brand-mobile">KDou Rapport</div>
+    <nav>
+        <ul class="main-nav-links">
+            <li><a href="index.html" >Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="rapport.html"class="active">Bilan</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="page-wrapper">
+
+    <!-- NAVIGATION LATÉRALE  -->
+    <header class="sidebar">
+        <div class="nav-brand">Rapport S1.04 - KDou</div>
+        <nav>
+            <ul class="main-nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="mission1.html">Mission 1 : Bilan des Données</a></li>
+                <li><a href="mission2.html">Mission 2 : Requêtes Détaillées</a></li>
+                <li><a href="mission3.html">Mission 3 : Indicateurs Stratégiques</a></li>
+                <li><a href="rapport.html" class="active">Conception</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="page-content">
+        <main class="container">
+
+            <h1>Conclusions & Bilan</h1>
+
+            <section class="content-section">
+                <h2>Conclusion de la SAE S1.04 (Analyse KDou)</h2>
+
+                <h3>1. Conclusion pour l'entreprise KDou</h3>
+                <p>L'analyse des données de KDou lors des 3 missions, révèle une entreprise disposant d'une base de données riche, mais souffrant de problèmes de qualité critiques qui freinent sa rentabilité et son image éco-friendly.</p>
+                <p><strong>Les points faibles identifiés sont :</strong></p>
+                <ul>
+                    <li><strong>Incohérences des données (Mission 1) :</strong> Des dates de livraison impossibles et des doublons d'e-mails nuisent à la fiabilité des analyses et à la relation client.</li>
+                    <li><strong>Opportunités commerciales manquées (Mission 2 & 3) :</strong>L'entreprise a des clients "fantômes" qui n'ont jamais commandé (ex: MAKOU, MORJU) et des produits "flop" (ex: Dea Surströmming, Paté de Campagne) qui occupent inutilement du stock.</li>
+                </ul>
+                <p><strong>Recommandations stratégiques :</strong></p>
+                <ol>
+                    <li><strong>Fiabiliser :</strong> Mettre en place des contraintes d'intégrité (unicité des emails, cohérence des dates) est obligatoire.</li>
+                    <li><strong>Optimiser :</strong> : KDou doit cesser de commander les produits qui ne marchent pas et concentrer ses efforts de fidélisation sur ses meilleurs clients (ChefFamilla, RestauToqué...) qui génèrent l'essentiel de son CA.</li>
+                    <li><strong>Stratégie "Éco-friendly" :</strong> KDou doit analyser son CA provenant des fournisseurs Hors-UE (2 208 860,08 €) et étudier des alternatives locales ou européennes (19 fournisseurs déjà présents) pour réduire son empreinte carbone.</li>
+                </ol>
+
+                <h3>2. Conclusion sur les outils utilisés</h3>
+                <p>L'analyse a été menée avec trois outils, dont l'utilité a varié selon la mission :</p>
+                <dl>
+                    <dt>Excel (Mission 1)</dt>
+                    <dd>Très utile pour une première prise en main visuelle des données et pour repérer des incohérences évidentes (tri, filtres). Cependant, il est totalement insuffisant pour garantir l'intégrité des données (comme vu avec les doublons et les dates).</dd>
+
+                    <dt>Access QBE (Mission 2)</dt>
+                    <dd>L'interface graphique QBE (Query By Example) est un excellent outil "low-code". Il a permis de générer rapidement des requêtes complexes (multiples jointures, filtres) de manière intuitive, tout en permettant de voir et d'apprendre le SQL généré.</dd>
+
+                    <dt>SQL (Mission 3)</dt>
+                    <dd>L'écriture de SQL pur a été indispensable pour les indicateurs stratégiques. Des fonctions comme <code>Round</code>, <code>SUM</code>, <code>GROUP BY</code>, et l'utilisation de sous-requêtes (pour le Top 10 clients) sont impossibles à réaliser avec les outils plus simples. Le SQL est l'outil le plus puissant et le plus précis pour l'analyse de rentabilité.</dd>
+                </dl>
+            </section>
+
+
+            <!-- BILAN R1.02 -->
+
+            <section class="content-section">
+                <h2>Bilan R1.02</h2>
+                <p>L'objectif était de transformer le rapport fait sur la Base de données de Kdou, en un rapport web fonctionnel, réalisé uniquement en HTML et CSS.</p>
+
+                <h3>1. Démarche et Choix de Design</h3>
+                <p>Nous avons opté pour un design sobre mais peu commun en utilisant une palette de couleurs sombres et distinctive pour garantir une bonne lecture.</p>
+                <ul>
+                    <li><strong>Palette :</strong> fond violet-indigo (#2C2A4A), les cartes en violet moyen (#37306B), une navigation violet foncé (#211e40), et une accentuation Orange (#e47963) pour le contraste.</li>
+                    <li><strong>Structure :</strong> Une feuille de style unique (`css/style.css`) et 5 pages HTML (`index.html`, 3 missions, 1 bilan) pour une séparation fond/forme claire.</li>
+                </ul>
+
+                <h3>2. Respect des Contraintes Techniques</h3>
+                <p>Nous avons veillé à démontrer l'utilisation des concepts clés qu'on a utilisé pour la création de ce rapport web:</p>
+                <dl>
+                    <dt>Sémantique HTML5</dt>
+                    <dd>Utilisation systématique de `&lt;header&gt;`, `&lt;nav&gt;`, `&lt;main&gt;`, `&lt;footer&gt;`, `&lt;section&gt;`, `&lt;figure&gt;`, `&lt;dl&gt;`.</dd>
+
+                    <dt>Tableaux Sémantiques</dt>
+                    <dd>Les résultats SQL (Missions 2 et 3) sont présentés dans des `&lt;table&gt;` avec `&lt;thead&gt;` et `&lt;th&gt;`.</dd>
+
+                    <dt>Positionnement et Flexbox</dt>
+                    <dd>Le layout principal (`display: flex`) et la navigation (`position: fixed`).</dd>
+
+                    <dt>Responsive Design (Media Queries)</dt>
+                    <dd>Une règle `@media (max-width: 800px)` transforme la navigation latérale en barre supérieure sur mobile.</dd>
+
+                    <dt>Inclusion d'Images</dt>
+                    <dd>La page Mission 3 inclut des captures d'écran des résultats SQL (balise `&lt;img&gt;`).</dd>
+                </dl>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Projet SAE S1.04 & Rapport R1.02 | IUT de Paris - Rives de Seine | &copy; 2025</p>
+        </footer>
+
+    </div>
+</div>
+
+</body>
+</html>

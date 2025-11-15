@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission 3 - Indicateurs Stratégiques</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+<!-- Pour le mobile -->
+<header class="sidebar-mobile-header">
+    <div class="nav-brand-mobile">KDou Rapport</div>
+    <nav>
+        <ul class="main-nav-links">
+            <li><a href="index.html" >Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html"class="active">Mission 3</a></li>
+            <li><a href="rapport.html">Bilan</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="page-wrapper">
+
+  <!-- NAVIGATION LATÉRALE  -->
+  <header class="sidebar">
+    <div class="nav-brand">Rapport S1.04 - KDou</div>
+    <nav>
+      <ul class="main-nav-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="mission1.html">Mission 1 : Bilan des Données</a></li>
+          <li><a href="mission2.html">Mission 2 : Requêtes Détaillées</a></li>
+          <li><a href="mission3.html"class="active" >Mission 3 : Indicateurs Stratégiques</a></li>
+          <li><a href="rapport.html">Conception</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="page-content">
+    <main class="container">
+
+      <h1>Mission 3 : Indicateurs Stratégiques</h1>
+      <p class="introduction-text">L'objectif de cette mission est d'exploiter la nouvelle version de la BDD KDou pour produire des indicateurs calculés pertinents pour la stratégie de l'entreprise (santé, éco-friendly, optimisation de l'offre).</p>
+
+      <h2>Partie 1 : Analyse de données</h2>
+
+      <!-- Requête 1 -->
+      <section class="content-section">
+        <h3>Requête 1 : CA par an (Boissons & Desserts)</h3>
+        <p><strong>Objectif :</strong> On veut le chiffre d'affaire généré par les catégories 'Desserts' ou 'Boissons' par année.</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT Year(Commande.DateCde) AS Annee, Categorie.NomCateg,
+    Round(SUM((Produit.CoutAchat * Categorie.CoefMarge) * DetailCommande.Quantité * (1 - DetailCommande.[Remise (%)])), 2) AS ChiffreAffaireTotal
+FROM ((Categorie
+INNER JOIN Produit ON Categorie.CodeCateg = Produit.CodeCateg)
+INNER JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit])
+INNER JOIN Commande ON DetailCommande.[N° commande] = Commande.[N° commande]
+WHERE Categorie.NomCateg IN ('Boissons', 'Desserts')
+GROUP BY Year(Commande.DateCde), Categorie.NomCateg
+ORDER BY Year(Commande.DateCde), Categorie.NomCateg;</pre>
+
+        <h4>Résultat</h4>
+          <figure class="result-image">
+          <img src="images/DESSERT_BOISSON.png" alt="résultat de la Requête 1 (CA Boissons & Desserts)" style="width:100%; max-width:600px; background-color: #374151; padding: 10px; border-radius: 4px;">
+          <figcaption>Résultat de la requête 1 : CA par année pour les Boissons et Desserts.</figcaption>
+          </figure>
+      </section>
+
+      <!-- Requête 2 -->
+      <section class="content-section">
+        <h3>Requête 2 : Produits carnés non commandés</h3>
+        <p><strong>Objectif :</strong> Le nombre (et le nom) de produits carnés non commandés actuellement.</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT Produit.NomProd
+FROM (Categorie
+INNER JOIN Produit ON Categorie.CodeCateg = Produit.CodeCateg)
+LEFT JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit]
+WHERE Categorie.NomCateg = 'Viandes' AND DetailCommande.[N° commande] IS NULL
+ORDER BY Produit.NomProd;</pre>
+
+        <h4>Résultat</h4>
+          <figure class="result-image">
+              <img src="images/CARNE.png" alt="résultat de la Requête 2 (Produits carnés non commandés)" style="width:100%; max-width:400px; background-color: #374151; padding: 10px; border-radius: 4px;">
+              <figcaption>Résultat de la requête 2 : Produits "Viandes" jamais commandés.</figcaption>
+          </figure>
+      </section>
+
+      <!-- Requête 3 -->
+      <section class="content-section">
+        <h3>Requête 3 : CA Total généré (Fournisseurs Hors UE)</h3>
+        <p><strong>Objectif :</strong> Quel CA total a été généré à ce jour avec les fournisseurs situés hors UE ?</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT Round(SUM((Produit.CoutAchat * Categorie.CoefMarge) * DetailCommande.Quantité * (1 - DetailCommande.[Remise (%)])), 2) AS CA_Total_Hors_UE
+FROM (((Pays
+INNER JOIN Fournisseur ON Pays.NoPays = Fournisseur.NoPays)
+INNER JOIN Produit ON Fournisseur.NoFour = Produit.NoFour)
+INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg)
+INNER JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit]
+WHERE Pays.UE = 'Hors';</pre>
+
+        <h4>Résultat</h4>
+          <figure class="result-image">
+              <img src="images/HORS_UE.png" alt="résultat de la Requête 3 (CA Hors UE)" style="width:100%; max-width:400px; background-color: #374151; padding: 10px; border-radius: 4px;">
+              <figcaption>Résultat de la requête 3 : CA total des fournisseurs Hors UE.</figcaption>
+          </figure>
+      </section>
+
+      <!-- Requête 4 -->
+      <section class="content-section">
+        <h3>Requête 4 : Comparaison Commandes Pilotes/Partenaires</h3>
+        <p><strong>Objectif :</strong> Y a t-il des clients pilotes d'un réseau partenaire ayant autant de commandes que les clients partenaires ?</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT Clientele.CodeCli AS CodePartenaire, Clientele.CodeCliPart AS CodePilote, CompteurCommandesPartenaire.NbTotalCommandes AS NbCommandes
+FROM (Clientele
+INNER JOIN (
+    SELECT Commande.CodeCli, COUNT(Commande.[N° commande]) AS NbTotalCommandes
+    FROM Commande
+    GROUP BY Commande.CodeCli
+) AS CompteurCommandesPartenaire ON Clientele.CodeCli = CompteurCommandesPartenaire.CodeCli)
+INNER JOIN (
+    SELECT Commande.CodeCli, COUNT(Commande.[N° commande]) AS NbTotalCommandes
+    FROM Commande
+    GROUP BY Commande.CodeCli
+) AS CompteurCommandesPilote ON Clientele.CodeCliPart = CompteurCommandesPilote.CodeCli
+WHERE CompteurCommandesPartenaire.NbTotalCommandes = CompteurCommandesPilote.NbTotalCommandes;</pre>
+
+        <h4>Résultat</h4>
+          <figure class="result-image">
+              <img src="images/PILOTE.png" alt="résultat de la Requête 4 (Comparaison Pilotes/Partenaires)" style="width:100%; max-width:500px; background-color: #374151; padding: 10px; border-radius: 4px;">
+              <figcaption>Résultat de la requête 4 : Comparaison des commandes Pilotes/Partenaires.</figcaption>
+          </figure>
+      </section>
+
+
+      <h2>Partie 2 : Propositions d'Indicateurs</h2>
+
+      <!-- Proposition 1 -->
+      <section class="content-section">
+        <h3>Proposition 1 : Top 10 des produits "flop"</h3>
+        <p><strong>Proposition :</strong> Identifier les 10 produits qui ont été les moins vendus (en quantité totale) depuis le début de l'activité. L'objectif est d'identifier les produits à potentiellement arrêter de commander.</p>
+        <p><strong>Pourquoi ce choix :</strong> L'intérêt, c'est l'optimisation de l'offre. Cette requête permet d'identifier les produits qui dorment en stock, coûtent de l'argent en stockage et ne se vendent pas. C'est crucial pour décider quoi arrêter de commander.</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT TOP 10 Q.NomProd, IIf(IsNull(Q.TotalVendu), 0, Q.TotalVendu) AS TotalFinalVendu
+FROM (
+    SELECT Produit.NomProd, SUM(DetailCommande.Quantité) AS TotalVendu
+    FROM Produit
+    LEFT JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit]
+    GROUP BY Produit.NomProd
+) AS Q
+ORDER BY Q.TotalVendu;</pre>
+
+        <h4>Résultat (Extrait des produits à 0)</h4>
+        <table class="data-table">
+          <thead>
+          <tr>
+            <th>Nom produit</th>
+            <th>TotalFinalVendu</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>Dea Surströmming</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Paté de Campagne au Pommeau</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Louisiana Coca</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Limonadystel</td>
+            <td>0</td>
+          </tr>
+          </tbody>
+        </table>
+        <p><strong>Explication :</strong> Pour inclure les produits jamais vendus (ceux à 0), on utilise un LEFT JOIN. Une sous-requête (nommée Q) calcule le SUM(Quantité). La requête principale trie par le total en ordre croissant et utilise "IIf(IsNull(...), 0, ...)" pour afficher 0 au lieu de NULL.</p>
+      </section>
+
+      <!-- Proposition 2 -->
+      <section class="content-section">
+        <h3>Proposition 2 : Top 10 des meilleurs clients (par CA)</h3>
+        <p><strong>Proposition :</strong> Identifier les 10 clients qui ont généré le plus de Chiffre d'Affaire total depuis le début, afin de savoir qui sont les clients clé de l'entreprise.</p>
+        <p><strong>Pourquoi ce choix :</strong> En identifiant ses meilleurs clients, KDou peut les fidéliser avec des offres spéciales ou un service prioritaire. C'est souvent plus facile de garder un bon client que d'en trouver un nouveau. Ça permet de concentrer les efforts commerciaux là où c'est le plus rentable.</p>
+
+        <h4>Code SQL</h4>
+        <pre>SELECT TOP 10 Q.Societe, Q.CA_Total_Client
+FROM (
+    SELECT Clientele.Societe,
+    Round(SUM(([Produit].[CoutAchat] * [Categorie].[CoefMarge]) * [DetailCommande].[Quantité] * (1 - [DetailCommande].[Remise (%)])), 2) AS CA_Total_Client
+    FROM ((((Clientele
+    INNER JOIN Commande ON Clientele.CodeCli = Commande.CodeCli)
+    INNER JOIN DetailCommande ON Commande.[N° commande] = DetailCommande.[N° commande])
+    INNER JOIN Produit ON DetailCommande.[Réf produit] = Produit.RefProd)
+    INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg)
+    GROUP BY Clientele.Societe
+) AS Q
+ORDER BY Q.CA_Total_Client DESC;</pre>
+
+        <h4>Résultat</h4>
+        <table class="data-table">
+          <thead>
+          <tr>
+            <th>Societe</th>
+            <th>CA_Total_Client</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>ChefFamilla</td>
+            <td>381964,82</td>
+          </tr>
+          <tr>
+            <td>RestauToqué</td>
+            <td>374112,27</td>
+          </tr>
+          <tr>
+            <td>ChopsTang</td>
+            <td>363656,62</td>
+          </tr>
+          <tr>
+            <td>Speedy plate</td>
+            <td>257973,37</td>
+          </tr>
+          <tr>
+            <td>Food quartier</td>
+            <td>235732,97</td>
+          </tr>
+          <tr>
+            <td>Lille table</td>
+            <td>221671,03</td>
+          </tr>
+          <tr>
+            <td>Le pain bis</td>
+            <td>203470,68</td>
+          </tr>
+          <tr>
+            <td>Mendel table</td>
+            <td>194032,92</td>
+          </tr>
+          <tr>
+            <td>L'Épicier du Sud</td>
+            <td>182169</td>
+          </tr>
+          <tr>
+            <td>Crêperie de la gare</td>
+            <td>170559,57</td>
+          </tr>
+          </tbody>
+        </table>
+          <p><strong>Explication :</strong> La requête est structurée avec une sous-requête (surnommée Q) pour la clarté. La sous-requête interne effectue le travail principal : elle joint les 5 tables nécessaires (Clientele, Commande, DetailCommande, Produit, Categorie) pour lier les clients aux détails de leurs achats. Le Chiffre d'Affaire est calculé en suivant la règle de gestion (CoutAchat * CoefMarge) pour obtenir le prix de vente, puis multiplié par la quantité et la remise. La requête principale (externe) se contente de lire ces résultats groupés, de les trier par CA total en ordre décroissant (DESC), et de ne garder que le TOP 10.</p>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Projet SAE S1.04 & Rapport R1.02 | IUT de Paris - Rives de Seine | &copy; 2025</p>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
